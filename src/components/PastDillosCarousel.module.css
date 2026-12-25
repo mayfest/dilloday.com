@@ -1,0 +1,48 @@
+.stack {
+  width: min(100%, 850px);
+  margin: clamp(32px, 4vw, 56px) auto 0;
+  isolation: isolate;
+  aspect-ratio: 15 / 8;
+}
+.deck {
+  width: 80%;
+}
+.photo {
+  display: block;
+  width: 100%;
+  background: var(--pink);
+  padding: clamp(4px, 0.6vw, 7px);
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.photo:active {
+  cursor: grabbing;
+}
+.photo:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -4px;
+}
+.photo img {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+.photo span {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--pink);
+  color: #1e1a1b;
+  font: 700 clamp(17px, 2vw, 22px) / 1 var(--label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.photo svg {
+  width: 18px;
+  height: 18px;
+}

@@ -2,45 +2,45 @@ import type { CarouselItem } from '@/types/carousel';
 
 export const carouselItems: CarouselItem[] = [
   {
-    id: 1,
-    title: 'Food Truck Vendors',
-    description:
-      'Explore a diverse culinary experience with our carefully curated selection of food trucks offering everything from local favorites to international cuisine.',
-    image: '/img/features/food-trucks.jpg',
-  },
-  {
-    id: 2,
-    title: 'Gen Board Project',
-    description:
-      'Experience the innovative Gen Board project, showcasing the latest in festival technology and interactive experiences for all attendees.',
-    image: '/img/features/general-board-project.jpg',
-  },
-  {
     id: 3,
-    title: 'Performance Stages',
+    title: 'Live music',
     description:
-      'Three incredible stages featuring world-class performances, state-of-the-art sound systems, and unforgettable moments throughout the festival.',
-    image: '/img/features/main-stage.jpg',
+      'Follow the sound across the Lakefill. In 2026, artists played the Main Stage, the FMO Stage and, for the first time, The Burrow.',
+    image: '/img/features/preview/main-stage.jpg',
   },
   {
-    id: 4,
-    title: 'Sponsor Venues/Events',
+    id: 1,
+    title: 'Food & drinks',
     description:
-      'Visit our sponsor venues for exclusive events, special performances, and unique brand experiences throughout the festival grounds.',
-    image: '/img/features/sponsors.jpg',
-  },
-  {
-    id: 5,
-    title: 'Beer Garden',
-    description:
-      'Relax in our expansive beer garden featuring craft brews, comfortable seating, and a perfect view of the festival atmosphere.',
-    image: '/img/features/beer-garden.jpg',
+      'Stop by a vendor tent for a cold drink or grab a bite from a local food truck between sets.',
+    image: '/img/features/preview/food-trucks.jpg',
   },
   {
     id: 6,
-    title: 'Student Art Showcase',
+    title: 'Student art',
     description:
-      'Discover amazing artwork created by talented students, featuring installations, performances, and interactive exhibits.',
-    image: '/img/features/student-art-2.jpg',
+      'Look for installations and interactive pieces by Northwestern artists as you walk between stages.',
+    image: '/img/features/preview/student-art-2.jpg',
+  },
+  {
+    id: 2,
+    title: 'Gen Board project',
+    description:
+      'Each year, Mayfest’s General Board builds an interactive project for the festival. Stop by and add your own contribution.',
+    image: '/img/features/preview/general-board-project.jpg',
+  },
+  {
+    id: 4,
+    title: 'Sponsor pop-ups',
+    description:
+      'Visit our festival partners around the Lakefill for samples, activities and special events.',
+    image: '/img/features/preview/sponsors.jpg',
+  },
+  {
+    id: 5,
+    title: 'Beer garden',
+    description:
+      'For guests 21 and up, the beer garden is a place to sit down and catch up with friends between sets.',
+    image: '/img/features/preview/beer-garden.jpg',
   },
 ];

@@ -1,0 +1,152 @@
+.archive {
+  width: min(88%, 1120px);
+  margin: clamp(72px, 9vw, 130px) auto;
+  --pink: #fdadd9;
+  --label: 'Bebas Neue', sans-serif;
+}
+.archive h2 {
+  display: flex;
+  gap: 0.25em;
+  align-items: baseline;
+  font-size: clamp(24px, 8vw, 94px);
+  letter-spacing: -0.045em;
+  word-spacing: 0.07em;
+  line-height: 1;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.archive h2 img {
+  width: 3.54em;
+}
+.nav,
+.years {
+  display: flex;
+  align-items: center;
+}
+.nav {
+  border-block: 1px solid #686065;
+  padding-block: 6px;
+}
+.nav button {
+  min-width: 40px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--pink);
+}
+.nav button:disabled {
+  color: #62545c;
+}
+.nav svg {
+  width: 24px;
+  height: 24px;
+}
+.years {
+  flex: 1;
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+  container-type: inline-size;
+  scroll-snap-type: x mandatory;
+}
+.years button {
+  flex: 1 0 calc(100% / 3);
+  scroll-snap-align: center;
+  font: 700 clamp(22px, 2vw, 26px) / 1 var(--label);
+  letter-spacing: 0.035em;
+  color: white;
+}
+@container (min-width: 260px) {
+  .years button {
+    flex-basis: calc(100% / 5);
+  }
+}
+@container (min-width: 364px) {
+  .years button {
+    flex-basis: calc(100% / 7);
+  }
+}
+@container (min-width: 468px) {
+  .years button {
+    flex-basis: calc(100% / 9);
+  }
+}
+@container (min-width: 572px) {
+  .years button {
+    flex-basis: calc(100% / 11);
+  }
+}
+@container (min-width: 676px) {
+  .years button {
+    flex-basis: calc(100% / 13);
+  }
+}
+@container (min-width: 780px) {
+  .years button {
+    flex-basis: calc(100% / 15);
+  }
+}
+.years button:focus-visible {
+  outline-offset: -3px;
+}
+.years button:hover {
+  color: var(--pink);
+}
+.years button[aria-pressed='true'] {
+  background: var(--pink);
+  color: #1e1a1b;
+}
+.archive h3,
+.stage h4 {
+  font: 700 clamp(24px, 2.6vw, 32px) / 1.2 var(--label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+.archive h3 {
+  font-size: clamp(36px, 4vw, 54px);
+  margin-bottom: 12px;
+}
+.archive p {
+  line-height: 1.55;
+}
+.stage {
+  margin-top: 14px;
+}
+.stage h4 {
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+.dialog {
+  composes: dialog from '../components/PhotoDialog.module.css';
+}
+.spread {
+  display: grid;
+  grid-template-columns: 52% 1fr;
+  padding: 48px 24px 28px;
+  gap: 3%;
+  align-items: center;
+  position: relative;
+}
+.dialog img {
+  border-radius: 16px;
+  width: 100%;
+  height: auto;
+}
+.close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  color: var(--pink);
+  font-size: 32px;
+}
+@media (max-width: 800px) {
+  .spread {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-inline: 16px;
+  }
+}

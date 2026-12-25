@@ -1,149 +1,123 @@
 'use client';
 
-import styled from 'styled-components';
-import { Section } from '@/components';
-import { Space_Grotesk } from 'next/font/google';
-import PastDillosCarousel from '../components/PastDillosCarousel';
-import { useRef, useState } from 'react';
-import { history } from '@/lib/history';
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
-import PastDilloInfo from '../components/PastDilloInfo';
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
-import SlideList from '@/components/SlideList';
-
-const spaceGrotesk = Space_Grotesk({ subsets: ['latin'] });
-
-const Title = styled.h2`
-  font-size: 48px;
-  font-weight: 700;
-  text-align: center;
-  margin: 16px 0;
-`;
-
-const Text = styled.p`
-  margin: 16px 0;
-  text-align: center;
-`;
-
-const SlideController = styled(motion.div)`
-  display: flex;
-  background: #431407;
-  border-radius: 16px;
-  max-width: 800px;
-  margin: 0 auto;
-  overflow: hidden;
-`;
-
-const SlideChangeButton = styled.button`
-  padding: 8px;
-  background-color: #3b0764;
-  opacity: 1;
-  color: #ffffff;
-
-  &:hover,
-  &:active {
-    background-color: #581c87;
-  }
-
-  &:active {
-    opacity: 0.8;
-  }
-
-  svg {
-    width: 24px;
-    height: 24px;
-    stroke-width: 3px;
-  }
-
-  &:disabled {
-    color: #808080;
-    background-color: #3b0764;
-    opacity: 1;
-    cursor: not-allowed;
-  }
-`;
-
-const sectionVariants = {
-  initial: { opacity: 0, y: 20 },
-  animate: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      delay: 0.2,
-      staggerChildren: 0.5,
-      when: 'beforeChildren',
-    },
-  },
-};
-
-const slideControllerVariants = {
-  initial: { opacity: 0, scale: 0.8 },
-  animate: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      delay: 0.2,
-      delayChildren: 0.2,
-      staggerChildren: 0.1,
-      staggerDirection: -1,
-      when: 'beforeChildren',
-    },
-  },
-};
+import { history } from '@/lib/history';
+import PastDillosCarousel from '@/components/PastDillosCarousel';
+import PastDilloInfo from '@/components/PastDilloInfo';
+import styles from './PastDillos.module.css';
 
 export default function PastDillos() {
-  const [slide, setSlide] = useState(history.length - 1);
-  const [view, setView] = useState<number | null>(null);
+  const [index, setIndex] = useState(history.length - 1);
+  const selectedYear = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const item = history[index];
+  useEffect(() => {
+    const button = selectedYear.current;
+    const strip = button?.parentElement;
+    if (!button || !strip) return;
+    const centerYear = () => {
+      strip.scrollLeft =
+        button.offsetLeft + (button.offsetWidth - strip.clientWidth) / 2;
+    };
+    centerYear();
+    const observer = new ResizeObserver(centerYear);
+    observer.observe(strip);
+    return () => observer.disconnect();
+  }, [index]);
+
+  function choose(next: number) {
+    if (next !== index && next >= 0 && next < history.length) {
+      setIndex(next);
+    }
+  }
 
   return (
-    <Section
+    <section
       id="past-dillos"
-      variants={sectionVariants}
-      initial="initial"
-      whileInView="animate"
-      viewport={{ once: true }}
+      aria-labelledby="archive-title"
+      className={styles.archive}
     >
-      <LayoutGroup>
-        <Title className={spaceGrotesk.className}>Relive Past Dillos</Title>
-        <Text>Take a trip into the past with these old Dillo Day lineups.</Text>
-        <SlideController
-          className={spaceGrotesk.className}
-          variants={slideControllerVariants}
-        >
-          <SlideChangeButton
-            disabled={slide <= 0}
-            onClick={() => {
-              setSlide(slide - 1);
-            }}
-          >
-            <ChevronLeftIcon />
-          </SlideChangeButton>
-          <SlideList slide={slide} setSlide={setSlide} />
-          <SlideChangeButton
-            disabled={slide >= history.length - 1}
-            onClick={() => {
-              setSlide(slide + 1);
-            }}
-          >
-            <ChevronRightIcon />
-          </SlideChangeButton>
-        </SlideController>
-        <PastDillosCarousel
-          slide={slide}
-          setSlide={setSlide}
-          viewSlide={setView}
+      <h2 id="archive-title">
+        Relive past{' '}
+        <Image
+          src="/img/dillos-type.svg"
+          alt="Dillos"
+          width={340}
+          height={70}
         />
-        <AnimatePresence>
-          {view !== null && (
-            <PastDilloInfo
-              i={view}
-              item={history[view]}
-              onClose={() => setView(null)}
-            />
-          )}
-        </AnimatePresence>
-      </LayoutGroup>
-    </Section>
+      </h2>
+      <div className={styles.nav} role="group" aria-label="Festival year">
+        <button
+          aria-label="Previous year"
+          disabled={index === 0}
+          onClick={() => choose(index - 1)}
+        >
+          <ChevronLeftIcon />
+        </button>
+        <div className={styles.years}>
+          {history.map(({ year }, i) => (
+            <button
+              key={year}
+              ref={index === i ? selectedYear : null}
+              aria-pressed={index === i}
+              onClick={() => choose(i)}
+            >
+              {year}
+            </button>
+          ))}
+        </div>
+        <button
+          aria-label="Next year"
+          disabled={index === history.length - 1}
+          onClick={() => choose(index + 1)}
+        >
+          <ChevronRightIcon />
+        </button>
+      </div>
+      <PastDillosCarousel
+        slide={index}
+        setSlide={choose}
+        viewSlide={() => dialog.current?.showModal()}
+      />
+      <dialog
+        ref={dialog}
+        className={styles.dialog}
+        aria-label={`Dillo Day ${item.year}`}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current?.close();
+        }}
+      >
+        <div className={styles.spread}>
+          <Image
+            src={item.image}
+            alt={`Dillo Day ${item.year}`}
+            width={1200}
+            height={800}
+          />
+          <div>
+            <PastDilloInfo item={item} />
+            <Lineup index={index} />
+          </div>
+          <button
+            aria-label="Close lineup"
+            className={styles.close}
+            onClick={() => dialog.current?.close()}
+          >
+            ×
+          </button>
+        </div>
+      </dialog>
+    </section>
   );
+}
+
+function Lineup({ index }: { index: number }) {
+  return history[index].artists?.map(({ stage, names }) => (
+    <div key={stage} className={styles.stage}>
+      <h4>{stage}</h4>
+      <p>{names.join(' · ')}</p>
+    </div>
+  ));
 }

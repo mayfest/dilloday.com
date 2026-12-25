@@ -1,4 +1,4 @@
-import { Team, teams } from '@/lib/teams';
+import type { Team } from '@/lib/teams';
 import { UserCircleIcon } from '@heroicons/react/24/outline';
 import { Fragment } from 'react';
 import styled from 'styled-components';
@@ -11,7 +11,7 @@ const Container = styled.div`
 
 const ExecMembers = styled.div`
   display: flex;
-  gap: 32px;
+  gap: 16px 24px;
   flex-wrap: wrap;
 `;
 
@@ -48,7 +48,7 @@ const GeneralMembers = styled.div``;
 const GeneralMemberNames = styled.p`
   font-weight: 400;
   font-size: 14px;
-  color: #808080;
+  color: #c5babe;
 `;
 
 const GeneralMemberName = styled.span`
@@ -61,7 +61,7 @@ const MemberPosition = styled.p`
   text-transform: uppercase;
   font-size: 12px;
   font-weight: 700;
-  color: #808080;
+  color: #c5babe;
 `;
 
 interface TeamMembersProps {

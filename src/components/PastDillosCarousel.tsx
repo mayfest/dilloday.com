@@ -1,81 +1,16 @@
+import { useEffect, useRef } from 'react';
+import Image from 'next/image';
+import { ArrowsPointingOutIcon } from '@heroicons/react/24/outline';
 import { Swiper, SwiperClass, SwiperSlide } from 'swiper/react';
-import { EffectCards, Navigation } from 'swiper/modules';
-
-import 'swiper/css';
+import { EffectCards } from 'swiper/modules';
 import 'swiper/css/effect-cards';
-import './swiper.css';
-import styled from 'styled-components';
 import { history } from '@/lib/history';
-import { motion } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
-import { mobile } from '.';
-
-const Container = styled(motion.div)`
-  margin: 64px 0;
-`;
-
-const Slide = styled(motion.button)`
-  width: 75%;
-  height: 100%;
-  border-radius: 16px;
-  overflow: hidden;
-  position: relative;
-`;
-
-const Image = styled.img`
-  width: 100%;
-  height: 100%;
-  border-radius: 16px;
-`;
-
-const SlideTitleContainer = styled.div`
-  position: absolute;
-  bottom: 16px;
-  right: 16px;
-  padding: 8px 16px;
-  background: rgba(100, 100, 100, 0.5);
-  backdrop-filter: blur(12px);
-  border-radius: 8px;
-`;
-
-const SlideTitleText = styled.h3`
-  font-weight: 700;
-  font-size: 24px;
-  color: #ffffff;
-  text-align: right;
-
-  ${mobile} {
-    font-size: 16px;
-  }
-`;
-
-const SlideTitleDate = styled.p`
-  color: #f0f0f0;
-  font-size: 14px;
-  text-align: right;
-  font-weight: 400;
-
-  ${mobile} {
-    font-size: 12px;
-  }
-`;
-
-const Note = styled.p`
-  text-align: center;
-  margin: 16px 0;
-  font-size: 14px;
-  opacity: 0.5;
-`;
-
-const variants = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-};
+import styles from './PastDillosCarousel.module.css';
 
 interface PastDillosCarouselProps {
   slide: number;
   setSlide: (slide: number) => void;
-  viewSlide: (slide: number) => void;
+  viewSlide: () => void;
 }
 
 export default function PastDillosCarousel({
@@ -83,44 +18,115 @@ export default function PastDillosCarousel({
   setSlide,
   viewSlide,
 }: PastDillosCarouselProps) {
-  const [swiper, setSwiper] = useState<SwiperClass | null>(null);
+  const deck = useRef<SwiperClass | null>(null);
+
+  const drag = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
 
   useEffect(() => {
-    if (swiper) {
-      swiper.slideTo(slide);
-    }
-  }, [slide, swiper]);
+    const swiper = deck.current;
+    if (!swiper || swiper.destroyed || swiper.activeIndex === slide) return;
+    const reduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    // Use the same short turn for swipes, arrows and year selections.
+    const outgoing = swiper.slides[swiper.activeIndex];
+    const direction = slide < swiper.activeIndex ? 1 : -1;
+    swiper.slideTo(slide, reduced ? 0 : 620);
+    if (reduced) return;
+    const flip = outgoing.animate(
+      [
+        { translate: '0 0', rotate: '0deg', scale: 1 },
+        {
+          translate: `${direction * 11}% -5%`,
+          rotate: `${direction * 6}deg`,
+          scale: 0.95,
+          offset: 0.46,
+        },
+        { translate: '0 0', rotate: '0deg', scale: 1 },
+      ],
+      { duration: 620, easing: 'ease-in-out' }
+    );
+    // Pass behind the newly selected print at the outer edge of the turn.
+    const layer = outgoing.animate(
+      [{ zIndex: history.length + 1 }, { zIndex: history.length + 1 }],
+      { duration: 295 }
+    );
+    return () => {
+      flip.cancel();
+      layer.cancel();
+    };
+  }, [slide]);
 
   return (
-    <Container variants={variants}>
+    <div
+      className={styles.stack}
+      onPointerDown={(event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        swiped.current = false;
+        drag.current = { x: event.clientX, y: event.clientY };
+        (event.target as Element).setPointerCapture(event.pointerId);
+      }}
+      onPointerCancel={() => {
+        drag.current = null;
+      }}
+      onPointerUp={(event) => {
+        if (!event.isPrimary || !drag.current) return;
+        const dx = event.clientX - drag.current.x;
+        const dy = event.clientY - drag.current.y;
+        drag.current = null;
+        if (Math.abs(dx) > Math.max(32, Math.abs(dy) * 1.5)) {
+          swiped.current = true;
+          setSlide(slide + (dx < 0 ? 1 : -1));
+        }
+      }}
+      onClickCapture={(event) => {
+        if (swiped.current && event.detail > 0) event.stopPropagation();
+      }}
+    >
       <Swiper
         modules={[EffectCards]}
         effect="cards"
-        className="history-swiper"
-        onSwiper={(swiper) => setSwiper(swiper)}
-        onSlideChange={(e) => {
-          setSlide(e.activeIndex);
+        initialSlide={history.length - 1}
+        onSwiper={(swiper) => {
+          deck.current = swiper;
         }}
+        onSlideChange={(swiper) => setSlide(swiper.activeIndex)}
+        allowTouchMove={false}
+        className={styles.deck}
       >
-        {history.map((dillo, i) => (
-          <SwiperSlide key={`history-${i}`} className="history-swiper-slide">
-            <Slide
-              layoutId={`history-slide-${i}`}
-              onClick={() => viewSlide(i)}
-              style={{
-                zIndex: i === slide ? 102 : undefined,
-              }}
+        {history.map(({ year, image }, i) => (
+          <SwiperSlide key={year}>
+            <button
+              className={styles.photo}
+              tabIndex={slide === i ? 0 : -1}
+              aria-label={
+                slide === i
+                  ? `Expand Dillo Day ${year} photo and lineup`
+                  : `Show Dillo Day ${year}`
+              }
+              onClick={() => (slide === i ? viewSlide() : setSlide(i))}
             >
-              <Image src={dillo.image} alt={`Dillo Day ${dillo.year}`} />
-              <SlideTitleContainer>
-                <SlideTitleText>Dillo Day {dillo.year}</SlideTitleText>
-                <SlideTitleDate>{dillo.date}</SlideTitleDate>
-              </SlideTitleContainer>
-            </Slide>
+              <Image
+                src={
+                  year === '2024' || year === '2025'
+                    ? `/img/past-dillos/preview/dillo-${year}.jpg`
+                    : image
+                }
+                alt=""
+                width={1200}
+                height={800}
+                draggable={false}
+              />
+              {slide === i && (
+                <span>
+                  View lineup <ArrowsPointingOutIcon />
+                </span>
+              )}
+            </button>
           </SwiperSlide>
         ))}
       </Swiper>
-      <Note>click on a slide for more info</Note>
-    </Container>
+    </div>
   );
 }

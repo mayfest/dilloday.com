@@ -1,0 +1,47 @@
+.dialog {
+  margin: auto;
+  width: min(92%, 1200px);
+  max-height: 90dvh;
+  border: clamp(4px, 0.6vw, 7px) solid var(--pink);
+  background: #1e1a1b;
+  color: white;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the native dialog and backdrop visible until the exit finishes. */
+  .dialog,
+  .dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 200ms ease-in,
+      transform 200ms ease-in,
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+  .dialog {
+    transform: translateY(14px) scale(0.975);
+  }
+  .dialog[open] {
+    opacity: 1;
+    transform: none;
+    transition-duration: 360ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dialog[open]::backdrop {
+    opacity: 1;
+    transition-duration: 260ms;
+    transition-timing-function: ease-out;
+  }
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+      transform: translateY(14px) scale(0.975);
+    }
+    .dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
