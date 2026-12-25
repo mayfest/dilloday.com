@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 128">
+  <title>Dillo Day</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .burst, .star {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .burst { animation: pop 1150ms ease-out backwards; }
+      .word { animation: rise 760ms cubic-bezier(.2,.8,.3,1) 320ms backwards; }
+      .day { animation-delay: 560ms; }
+      .star {
+        fill: #FDADD9;
+        animation: sparkle 800ms ease-out 920ms backwards,
+                   twinkle 2.6s ease-in-out 2s infinite;
+      }
+      .lower { animation-delay: 1200ms, 3.3s; }
+      @keyframes pop {
+        from { transform: scale(.76) rotate(-5deg); opacity: 0; }
+        60% { transform: scale(1.025) rotate(1deg); opacity: 1; }
+        to { transform: scale(1) rotate(0); }
+      }
+      @keyframes rise {
+        from { translate: 0 6px; opacity: 0; }
+        to { translate: 0 0; opacity: 1; }
+      }
+      @keyframes sparkle {
+        from { transform: scale(0) rotate(-45deg); }
+        65% { transform: scale(1.12) rotate(6deg); }
+        to { transform: scale(1) rotate(0); }
+      }
+      @keyframes twinkle {
+        0%, 46%, 100% { transform: scale(1) rotate(0); opacity: 1; fill: #FDADD9; }
+        14% { transform: scale(.64) rotate(-14deg); opacity: .55; fill: #FDADD9; }
+        27% { transform: scale(1.32) rotate(9deg); opacity: 1; fill: #FFF2FA; }
+      }
+    }
+  </style>
+  <!-- Mayfest brand book cover -->
+  <path class="burst" fill="#1E1A1B" d="M3 82 34 68 12 42 57 43 49 13 103 31 163 5 153 29 249 12 243 34 316 25 292 59 317 90 260 98 265 123 223 102 172 120 141 104 145 119 87 101 44 117 49 93Z"/>
+  <g fill="#FDADD9">
+    <g transform="translate(60 -2)"><path class="star" d="M201 18 205 25 215 27 205 30 201 37 199 30 190 27 199 25Z"/></g>
+    <g transform="translate(4 -18)"><path class="star lower" d="M54 116 56 125 65 124 58 130 61 138 53 133 45 137 48 129 41 124 50 125Z"/></g>
+    <!-- Argent Pixel CF Regular, outlined -->
+    <g class="word" transform="translate(106.1 79.4) scale(.044 -.044)" aria-label="DILLO">
+      <path transform="translate(-1450)" d="M200 100V650H450V700H50V650H100V50H50V0H200V50H250V100ZM600 500V600H550V650H450V600H500V500H550V200H500V100H450V50H550V100H600V200H650V500ZM450 50H250V0H450Z"/>
+      <path transform="translate(-750)" d="M200 50V650H250V700H50V650H100V50H50V0H250V50Z"/>
+      <path transform="translate(-450)" d="M450 50H200V650H250V700H50V650H100V50H50V0H500V100H450ZM500 200V100H550V200Z"/>
+      <path transform="translate(150)" d="M450 50H200V650H250V700H50V650H100V50H50V0H500V100H450ZM500 200V100H550V200Z"/>
+      <path transform="translate(750)" d="M250 650H450V700H250ZM200 100V200H150V500H200V600H250V650H150V600H100V500H50V200H100V100H150V50H250V100ZM600 500V600H550V650H450V600H500V500H550V200H500V100H450V50H550V100H600V200H650V500ZM450 50H250V0H450Z"/>
+    </g>
+    <g class="word day" transform="translate(224.9 79.4) scale(.044 -.044)" aria-label="DAY">
+      <path transform="translate(-1075)" d="M200 100V650H450V700H50V650H100V50H50V0H200V50H250V100ZM600 500V600H550V650H450V600H500V500H550V200H500V100H450V50H550V100H600V200H650V500ZM450 50H250V0H450Z"/>
+      <path transform="translate(-375)" d="M650 50H550V150H500V300H450V450H400V600H350V700H250V600H300V450H350V300H400V200H150V300H100V150H450V50H350V0H650ZM250 450V600H200V450ZM200 300V450H150V300ZM50 150V50H0V0H200V50H100V150Z"/>
+      <path transform="translate(275)" d="M400 250V350H350V450H300V550H250V650H350V700H50V650H150V550H200V450H250V350H300V250H350V50H250V0H550V50H450V250ZM750 700H500V650H600V550H650V650H750ZM550 550V450H600V550ZM500 450V350H550V450ZM450 350V250H500V350Z"/>
+    </g>
+  </g>
+</svg>
