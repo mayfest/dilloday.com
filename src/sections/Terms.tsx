@@ -520,15 +520,7 @@ export default function Terms() {
         <TermsSection title="STORE GIVEAWAY TERMS">
           <Text>
             The first 100 people to register for Dillo Cabin Mates will receive
-            15% off their next purchase at the{' '}
-            <Link
-              href="https://store.dilloday.com"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Dillo Day Store
-            </Link>
-            .
+            15% off their next purchase at the Dillo Day Store.
           </Text>
           <Text>
             Discount codes will be distributed via email sometime during the

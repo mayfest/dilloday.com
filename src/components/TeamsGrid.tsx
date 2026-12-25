@@ -45,7 +45,7 @@ export default function TeamsGrid() {
 
   useEffect(() => {
     const updateSize = () => {
-      if (window.innerWidth < 768) {
+      if (window.innerWidth <= 768) {
         setMobile(true);
       } else {
         setMobile(false);

@@ -12,39 +12,53 @@ const Container = styled.div`
   border: 2px solid #ffffff;
   margin: 0;
   border-radius: 16px;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  position: relative;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: 48% minmax(0, 1fr);
+  align-items: center;
+  padding: 20px;
+  gap: 24px;
 
   ${mobile} {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 16px;
   }
 `;
 
-const Image = styled.img`
-  width: 320px;
-  object-fit: cover;
-  object-position: center;
+const Photo = styled.div`
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+`;
 
-  ${mobile} {
-    width: 100%;
-    height: 240px;
+const Image = styled.img`
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  /* Keep the gallery arrows outside the frame. */
+  &[src$='/promotions-team.webp'],
+  &[src$='/sponsorships-team.webp'] {
+    transform: scale(1.07);
+  }
+
+  &[src$='/finance-team.webp'] {
+    object-position: center 25%;
   }
 `;
 
 const Contents = styled.div`
-  padding: 16px;
+  position: relative;
+  min-width: 0;
 `;
 
-// Close the info box
 const CloseButton = styled.button`
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 0;
+  right: 0;
   background: none;
-  border: none;
   color: #ffffff;
   border: none;
   cursor: pointer;
@@ -76,7 +90,8 @@ const Title = styled.h3`
   font-size: 24px;
   font-weight: 700;
   color: #d8b4fe;
-  margin: 20px 0;
+  margin: 0;
+  padding-right: 40px;
 `;
 
 interface TeamInfoProps {
@@ -87,15 +102,17 @@ interface TeamInfoProps {
 export function TeamInfo({ team, onClose }: TeamInfoProps) {
   return (
     <Container>
-      <Image src={team.teamImage || ''} alt={`${team.name} team image`} />
+      <Photo>
+        <Image src={team.teamImage} alt={`${team.name} team image`} />
+      </Photo>
       <Contents>
         <Title>{team.name}</Title>
         <Text>{team.description}</Text>
         <TeamMembers team={team} />
+        <CloseButton aria-label="Close team details" onClick={onClose}>
+          <XMarkIcon />
+        </CloseButton>
       </Contents>
-      <CloseButton onClick={() => onClose()}>
-        <XMarkIcon />
-      </CloseButton>
     </Container>
   );
 }

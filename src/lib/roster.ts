@@ -1,3 +1,5 @@
+import { committees2027 } from './roster2027';
+
 export type Roster = RosterYear[];
 
 export interface RosterYear {
@@ -16,6 +18,15 @@ export interface RosterTeam {
 export type RosterMember = string | { name: string; url: string };
 
 export const roster: Roster = sorted([
+  {
+    year: '2027',
+    chairs: committees2027['General Board'].executive,
+    teams: Object.entries(committees2027).map(([name, team]) => ({
+      name,
+      executive: team.executive,
+      general: [...team.general],
+    })),
+  },
   {
     year: '2026',
     chairs: ['Ethan Sterling', 'Felipe Reis Maccari'],

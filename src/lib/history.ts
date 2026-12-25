@@ -344,4 +344,30 @@ export const history: HistoricalEvent[] = [
       },
     ],
   },
+  {
+    year: '2026',
+    date: 'May 16th, 2026',
+    description:
+      'On May 16, the Lakefill became Dillo Speedway for the 54th Dillo Day. The Burrow made its Dillo Day debut that year. Lana Lubany opened the new stage, followed by Friko and Tiffany Day. BabyChiefDoIt headlined the FMO Stage, and Malcolm Todd closed the Main Stage after sets by BossMan Dlow, Daya and glaive. Photo by Joss Broward.',
+    image: '/img/past-dillos/dillo-2026.jpg',
+    artists: [
+      {
+        stage: 'Main Stage',
+        names: [
+          'Malcolm Todd',
+          'BossMan Dlow',
+          'Daya',
+          'glaive',
+          'Jae Stephens',
+          'Mee-ow Band',
+          'Beckfast Club',
+        ],
+      },
+      {
+        stage: 'FMO Stage',
+        names: ['BabyChiefDoIt', 'Cochise', '310babii', 'DJ Fàájì', 'Nali'],
+      },
+      { stage: 'The Burrow', names: ['Tiffany Day', 'Friko', 'Lana Lubany'] },
+    ],
+  },
 ];

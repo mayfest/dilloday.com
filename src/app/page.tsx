@@ -1,18 +1,13 @@
 import { Metadata } from 'next';
 import About from '@/sections/About';
-import Support from '@/sections/Support';
 import Hero from '@/sections/Hero';
-import FestivalSchedule from '@/sections/lineup';
 import MailingList from '@/sections/MailingList';
-import MobileApp from '@/sections/MobileApp';
 import PastDillos from '@/sections/PastDillos';
-import Tickets from '@/sections/Tickets';
 import Sponsors from '@/sections/Sponsors';
 import FestivalCarousel from '@/components/festival-features';
 import FestivalLayout from '@/components/festival-layout';
 import Team from '@/sections/Team';
 import EventInformation from '@/sections/EventInformation';
-import HorizontalStoreComponent from '@/components/store';
 import SmartDilloBanner from '@/sections/smart-dillo';
 
 export const metadata: Metadata = {
@@ -24,11 +19,24 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      {/* Run before the browser restores a previous offset on a full load. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `
+            if (!location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+              const previous = history.scrollRestoration;
+              history.scrollRestoration = 'manual';
+              window.addEventListener('pageshow', () => {
+                requestAnimationFrame(() => {
+                  if (!location.hash) window.scrollTo(0, 0);
+                  history.scrollRestoration = previous;
+                });
+              }, { once: true });
+            }
+          `,
+        }}
+      />
       <Hero />
-      <MobileApp />
-      <FestivalSchedule />
-      <HorizontalStoreComponent />
-      <Tickets />
       <About />
       {/* <EventInformation /> */}
       {/* <FestivalLayout /> */}
@@ -37,7 +45,6 @@ export default function HomePage() {
       {/* <Sponsors /> */}
       <PastDillos />
       <Team />
-      <Support />
       <MailingList />
     </>
   );

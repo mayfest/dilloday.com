@@ -16,58 +16,53 @@ const Backdrop = styled(motion.div)`
   z-index: 100;
 `;
 
-const Container = styled(motion.div)`
+const Panel = styled(motion.div)`
   position: fixed;
-  inset: 64px;
-
+  inset: 5% 0 auto;
+  margin-inline: auto;
+  width: min(92%, 1120px);
+  background: #151515;
   border-radius: 16px;
-  box-sizing: border-box;
-  display: flex;
-  gap: 16px;
   z-index: 101;
 
-  ${mobile} {
-    flex-direction: column;
-    width: 90%;
-    inset: unset;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+  @media (max-width: 900px) {
+    max-width: 620px;
+  }
+`;
+
+const Content = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+  text-align: left;
+
+  @media (max-width: 900px) {
+    display: block;
   }
 `;
 
 const Image = styled(motion.img)`
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: 90dvh;
+  object-fit: contain;
   border-radius: 16px;
-  object-fit: cover;
-
-  ${mobile} {
-    width: 100%;
-  }
 `;
 
 const Information = styled(motion.div)`
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  padding: 8px 16px;
-  background: rgba(50, 50, 50, 0.5);
-  backdrop-filter: blur(12px);
-  border-radius: 8px;
-
-  ${mobile} {
-    bottom: calc(100% + 16px);
-    top: unset;
+  padding: 20px 48px 20px 24px;
+  @media (max-width: 900px) {
+    padding-inline: 16px;
   }
 `;
 
 const Title = styled.h3`
   font-size: 32px;
   font-weight: 700;
-  color: #ffffff;
-  text-align: left;
-
   ${mobile} {
     font-size: 18px;
   }
@@ -75,29 +70,13 @@ const Title = styled.h3`
 
 const Description = styled.p`
   color: #f0f0f0;
-  font-size: 16px;
-  max-width: 480px;
-
-  ${mobile} {
-    font-size: 12px;
-    max-width: 240px;
-  }
+  font-size: 14px;
 `;
 
 const Featured = styled(motion.div)`
-  position: absolute;
-  bottom: 16px;
-  right: 16px;
-  padding: 8px 16px;
-  background: rgba(50, 50, 50, 0.5);
-  color: #ffffff;
-  backdrop-filter: blur(12px);
-  border-radius: 8px;
-  text-align: right;
-
-  ${mobile} {
-    top: calc(100% + 16px);
-    bottom: unset;
+  padding: 0 24px 20px;
+  @media (max-width: 900px) {
+    padding-inline: 16px;
   }
 `;
 
@@ -105,27 +84,24 @@ const FeaturedTitle = styled.p`
   font-weight: 700;
   font-size: 14px;
   opacity: 0.75;
-
+  &:not(:first-child) {
+    margin-top: 12px;
+  }
   ${mobile} {
     font-size: 12px;
   }
 `;
 
 const FeaturedItem = styled.p`
-  font-size: 18px;
-  font-weight: 700;
-
-  ${mobile} {
-    font-size: 14px;
-  }
+  font-size: 15px;
+  font-weight: 500;
 `;
 
 const CloseButton = styled(motion.button)`
   position: absolute;
   top: 8px;
   right: 8px;
-  background: none;
-  border: none;
+  background: #151515;
   color: #ffffff;
   border: none;
   cursor: pointer;
@@ -188,7 +164,7 @@ const closeButtonVariants = {
     opacity: 1,
     scale: 1,
     transition: {
-      delay: 1,
+      delay: 0.25,
     },
   },
 };
@@ -213,42 +189,45 @@ export default function PastDilloInfo({
         exit="initial"
         onClick={() => onClose()}
       />
-      <Container
+      <Panel
         variants={containerVariants}
         initial="initial"
         animate="animate"
         exit="initial"
       >
-        <Image
-          layoutId={`history-slide-${i}`}
-          src={item.image}
-          alt={`Dillo Day ${item.year}`}
-        />
-        <Information
-          variants={slideLeftVariants}
-          initial="initial"
-          animate="animate"
-        >
-          <Title>Dillo Day {item.year}</Title>
-          <Description>{item.description}</Description>
-        </Information>
-        <Featured
-          variants={slideRightvariants}
-          initial="initial"
-          animate="animate"
-        >
-          <FeaturedTitle>EVENT DATE</FeaturedTitle>
-          <FeaturedItem>{item.date}</FeaturedItem>
-          {item.artists?.map((stage, i) => (
-            <Fragment key={`stage-${i}`}>
-              <FeaturedTitle>{stage.stage}</FeaturedTitle>
-              {stage.names.map((name, j) => (
-                <FeaturedItem key={`stage-${i}-${j}`}>{name}</FeaturedItem>
+        <Content>
+          <Image
+            layoutId={`history-slide-${i}`}
+            src={item.image}
+            alt={`Dillo Day ${item.year}`}
+          />
+          <div>
+            <Information
+              variants={slideLeftVariants}
+              initial="initial"
+              animate="animate"
+            >
+              <Title>Dillo Day {item.year}</Title>
+              <Description>{item.description}</Description>
+            </Information>
+            <Featured
+              variants={slideRightvariants}
+              initial="initial"
+              animate="animate"
+            >
+              <FeaturedTitle>EVENT DATE</FeaturedTitle>
+              <FeaturedItem>{item.date}</FeaturedItem>
+              {item.artists?.map((stage, i) => (
+                <Fragment key={`stage-${i}`}>
+                  <FeaturedTitle>{stage.stage}</FeaturedTitle>
+                  <FeaturedItem>{stage.names.join(' · ')}</FeaturedItem>
+                </Fragment>
               ))}
-            </Fragment>
-          ))}
-        </Featured>
+            </Featured>
+          </div>
+        </Content>
         <CloseButton
+          aria-label="Close lineup"
           variants={closeButtonVariants}
           initial="initial"
           animate="animate"
@@ -256,7 +235,7 @@ export default function PastDilloInfo({
         >
           <XMarkIcon />
         </CloseButton>
-      </Container>
+      </Panel>
     </>
   );
 }
